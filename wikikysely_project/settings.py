@@ -10,12 +10,17 @@ DEV_SERVER = os.environ.get("DJANGO_DEV_SERVER") == "1"
 
 DEBUG = False
 LOCAL_LOGIN_ENABLED = False
-ALLOWED_HOSTS = ['127.0.0.1', 'wikikysely.toolforge.org']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+
+
+if envar_hosts := os.environ.get('DJANGO_ALLOWED_HOSTS'):
+    for hostname in envar_hosts.split(','):
+        ALLOWED_HOSTS.append(hostname)
 
 if DEV_SERVER or (SECRET_KEY == 'local_development_key'):
     DEBUG = True
     LOCAL_LOGIN_ENABLED = True
-    ALLOWED_HOSTS = ['127.0.0.1']
+    ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 
 INSTALLED_APPS = [
