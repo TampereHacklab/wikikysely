@@ -86,7 +86,7 @@ complete reset:
    find ./wikikysely_project -name "*.pyc" -delete 
    ```
 
-## Runnin code on toolforge
+## Running code on toolforge
 Note: Using sqlite as database backend is too slow in toolforge. In practice mariadb backend is required.
 
 ### Howto request production Oauth keys
